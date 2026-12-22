@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zdyb mówi: sprawdzam</title>
-<meta name="claude:search" content="Narzędzie do szybkiej analizy podatkowej e-sprawozdania finansowego spółki z pliku XML pobranego z Repozytorium Dokumentów Finansowych KRS. Użytkownik wczytuje plik, a strona wylicza efektywną stopę CIT, rentowność, strukturę kosztów i sygnały ryzyka, które mogą zwrócić uwagę urzędu skarbowego. Czarno-biały układ z miętowym polem na kluczową liczbę, lista sygnałów i tabela pozycji ze sprawozdania. Analizator sprawozdań, skaner bilansu, checklist ryzyka podatkowego.">
+<meta name="claude:search" content="Narzędzie do szybkiej analizy podatkowej e-sprawozdania finansowego spółki z pliku XML pobranego z Repozytorium Dokumentów Finansowych KRS. Użytkownik wczytuje plik, a strona wylicza efektywną stopę CIT, rentowność, strukturę kosztów i sygnały ryzyka, które mogą zwrócić uwagę urzędu skarbowego. Czarno-biały układ z miętowym polem na kluczową liczbę, lista sygnałów i tabela pozycji ze sprawozdania. Na dole sekcja kontaktowa kancelarii doradcy podatkowego. Analizator sprawozdań, skaner bilansu, checklist ryzyka podatkowego.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -130,6 +130,38 @@ header p{margin:6px 0 0;color:#ccc;max-width:60ch}
     <p>Zysk brutto, podatek i zysk netto są rozpoznawane po tym, że brutto minus podatek (i ewentualne inne obowiązkowe obciążenia) daje netto. Narzędzie sprawdza też, czy zysk netto z rachunku zysków i strat zgadza się z pozycją w pasywach.</p>
     <p>Pełną analizę kosztów, finansowania i kapitałów narzędzie robi dla sprawozdań jednostek małych, w wariancie porównawczym (sprawdzone na rzeczywistym pliku). Dla sprawozdań jednostek innych i mikro liczy stopę CIT, rentowność i kapitał własny, a pozostałe pozycje pokazuje, gdy rozpozna ich strukturę. Plik ZIP trzeba najpierw rozpakować.</p>
     <p class="mute">Wynik jest materiałem do analizy, a nie opinią podatkową. Rachunek zysków i strat pokazuje wynik księgowy, który zwykle różni się od dochodu podatkowego.</p>
+  </div>
+</section>
+
+<style>
+#kontakt{background:#000;color:#fff}
+#kontakt .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+#kontakt h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:10px}
+#kontakt p{margin:6px 0;color:#ddd;max-width:52ch}
+#kontakt dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px}
+#kontakt dt{color:#aaa}
+#kontakt dd{margin:0;font-weight:600}
+#kontakt a{color:var(--mint);text-underline-offset:3px}
+#kontakt .cta{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;background:var(--mint);color:#000;font-weight:600;text-decoration:none}
+@media(max-width:760px){#kontakt .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kontakt">
+  <div class="wrap">
+    <div>
+      <h2>Chcesz, żebym sprawdził Twoją spółkę?</h2>
+      <p>Wyślij sprawozdanie finansowe (plik XML z KRS). Odpowiem, które sygnały są istotne i co z nimi zrobić, zanim zrobi to urząd skarbowy.</p>
+      <a class="cta" href="mailto:kontakt@michalzdyb.pl?subject=Zdyb%20m%C3%B3wi%3A%20sprawdzam%20%E2%80%93%20przegl%C4%85d%20sprawozdania">Napisz: kontakt@michalzdyb.pl</a>
+    </div>
+    <dl>
+      <dt>Doradca podatkowy</dt><dd>Michał Zdyb, nr wpisu 11424</dd>
+      <dt>Kancelaria</dt><dd>Michał Zdyb TAXWISE spółka komandytowo-akcyjna</dd>
+      <dt>Adres</dt><dd>ul. Włodarzewska 87b lok. 64, 02-393 Warszawa</dd>
+      <dt>Telefon</dt><dd><a href="tel:+48737161129">737 161 129</a></dd>
+      <dt>E-mail</dt><dd><a href="mailto:kontakt@michalzdyb.pl">kontakt@michalzdyb.pl</a></dd>
+      <dt>Strona</dt><dd><a href="https://michalzdyb.pl/">michalzdyb.pl</a></dd>
+      <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/company/taxwise-micha%C5%82-zdyb/">TAXWISE Michał Zdyb</a></dd>
+      <dt>Facebook</dt><dd><a href="https://www.facebook.com/Taxwise-Micha%C5%82-Zdyb-152039598586122/">Taxwise Michał Zdyb</a></dd>
+    </dl>
   </div>
 </section>
 
