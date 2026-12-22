@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zdyb mówi: sprawdzam</title>
+<meta name="claude:search" content="Sprawdzarka po polsku dla klubów sportowych: ocenia ryzyko, że kontrakt B2B z zawodnikiem zostanie uznany za umowę o pracę. Klub odpowiada na 16 pytań i dostaje zieloną, żółtą lub czerwoną kartkę, listę poprawek, test podatkowy i raport do skopiowania. Kalkulator ryzyka, quiz, audyt kontraktu, PIP.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#131511);--ink:light-dark(#141414,#f3f3ec);--mut:light-dark(#55574f,#b3b6a9);--line:light-dark(#d5d6ce,#3a3e35);--soft:light-dark(#f2f2ec,#1e211b);--red:#cf1f28;--yel:#ffd400;--grn:#1c7440;--card:var(--yel);--on:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:12px}h3{font-size:24px}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(16px,calc((100vw - 1160px)/2))}
+button,select,input[type=text]{font:600 16px Barlow,Arial,sans-serif;min-height:44px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);padding:8px 16px}
+button{cursor:pointer}button.go{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body data-k="y">
+<nav id="zak" aria-label="Narzędzia">
+<style>#zak{background:#000;color:#fff;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:6px max(5vw,16px);font:600 15px/1.2 Inter,Barlow,Arial,sans-serif}#zak b{margin-right:auto;font-weight:700}#zak a{color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:3px solid transparent}#zak a[aria-current]{border-bottom-color:#b8f5d0}#zak a:hover{color:#b8f5d0}#zak a:focus-visible{outline:3px solid #b8f5d0;outline-offset:2px}</style>
+<b>Zdyb mówi: sprawdzam</b>
+<a href="index.html">Sprawozdanie spółki</a>
+<a href="kluby.html" aria-current="page">Kontrakty B2B w klubach</a>
+</nav>
+
+<style>
+body[data-k=g]{--card:var(--grn);--on:#fff}body[data-k=r]{--card:var(--red);--on:#fff}
+#top{background:var(--card);color:var(--on);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:32px;align-items:center;transition:background .3s}
+#top h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin-bottom:16px}
+#top p{font-size:18px}
+#top button{border-color:var(--on);background:transparent;color:var(--on)}#top .go{background:var(--on);color:var(--card)}
+#kart{justify-self:center;width:min(280px,78%);aspect-ratio:5/7;border-radius:16px;background:#fff;color:#141414;transform:rotate(5deg);box-shadow:14px 16px 0 rgb(0 0 0/.2);padding:22px;display:flex;flex-direction:column;justify-content:space-between}
+#kart b{font:800 34px/1 "Barlow Condensed","Arial Narrow",sans-serif}
+#pct{font:800 92px/.9 "Barlow Condensed","Arial Narrow",sans-serif}
+#kart small{font-size:15px;line-height:1.35}
+@media(max-width:640px){#top{grid-template-columns:minmax(0,1fr)}#kart{width:220px;margin-bottom:14px}#pct{font-size:70px}}
+</style>
+<header class="band" id="top">
+<div><h1>Zdyb mówi: sprawdzam</h1>
+<p>Czy kontrakt B2B z zawodnikiem obroni się przed inspektorem pracy? Odpowiedz na 16 pytań o to, jak współpraca wygląda naprawdę. Klub dostaje kartkę, powody i listę poprawek.</p>
+<div class="row"><button class="go" id="zero" type="button">Sprawdź swój kontrakt</button><button id="demo" type="button">Pokaż przykład</button></div></div>
+<div id="kart" aria-live="polite"><b id="vt">Żółta kartka</b><div><div id="pct">–</div><small id="vs">wskaźnik ryzyka</small></div><small id="exa">Przykładowe odpowiedzi, nie Twój klub</small></div>
+</header>
+<style>
+#law{background:#141414;color:#fff;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:28px}
+#law strong{display:block;font:800 30px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;margin-bottom:4px}#law p{margin:0;font-size:15px}
+@media(max-width:700px){#law{grid-template-columns:minmax(0,1fr);gap:18px}}
+</style>
+<section class="band" id="law">
+<p><strong>8 lipca 2026</strong>Od tego dnia okręgowy inspektor pracy może sam, decyzją, stwierdzić istnienie stosunku pracy.</p>
+<p><strong>2 000–60 000 zł</strong>Grzywna za umowę cywilną w warunkach etatu (art. 281 § 1 pkt 1 Kodeksu pracy). Wcześniej 1 000–30 000 zł.</p>
+<p><strong>Najpierw polecenie</strong>Decyzja zapada dopiero, gdy klub nie wykona polecenia inspektora. Odwołanie do sądu: miesiąc od doręczenia decyzji.</p>
+</section>
+<style>
+#ctx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;padding:20px;background:var(--soft);border-radius:10px;margin-bottom:12px}
+#ctx label{display:grid;gap:5px;font-weight:600}#ctx .c{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:500}
+input[type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--ink)}
+.g{margin-top:36px;padding-bottom:6px;border-bottom:4px solid var(--ink)}
+fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:20px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px 32px}
+legend{float:left;font-weight:700;font-size:18px;line-height:1.35;padding:0}
+.q small{display:block;font-weight:400;font-size:15px;color:var(--mut);margin-top:6px}
+.o{display:grid;gap:6px}.o label{display:flex;gap:10px;align-items:center;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:6px;cursor:pointer;line-height:1.35}
+.o input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--ink)}.o label:has(:checked){border-color:var(--ink);background:var(--soft);font-weight:600}
+#bar{position:sticky;bottom:0;background:var(--card);color:var(--on);padding:10px max(16px,calc((100vw - 1160px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:700;z-index:2}
+#bar a{min-height:44px;display:flex;align-items:center}
+@media(max-width:700px){fieldset,#ctx{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main><section class="band" id="pytania"><h2>Jak jest w praktyce, nie w umowie</h2>
+<p>Zaznacz to, co zobaczyłby inspektor w grafikach, wiadomościach i fakturach. Odpowiedzi zostają w tej przeglądarce.</p>
+<div id="ctx">
+<label for="nm">Oznaczenie kontraktu<input type="text" id="nm" maxlength="40" placeholder="np. inicjały lub numer" autocomplete="off"></label>
+<label for="kiedy">Kontrakt zawarty<select id="kiedy"><option value="przed">przed 8 lipca 2026</option><option value="po">8 lipca 2026 lub później</option></select></label>
+<label class="c" for="kontrola"><input type="checkbox" id="kontrola">W klubie trwa już kontrola PIP</label>
+<label class="c" for="ochrona"><input type="checkbox" id="ochrona">Szczególna ochrona, np. ciąża zawodniczki</label>
+</div><div id="qs"></div></section>
+<div id="bar"><span id="bt"></span><a href="#wynik">Zobacz wynik</a></div>
+<style>
+#wynik{background:var(--soft)}#two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;margin-top:20px}
+.b{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:2px 10px;margin-bottom:14px;font-weight:600}.b i{grid-column:1/-1;height:16px;background:var(--line);display:block}.b i u{display:block;height:100%;background:var(--ink)}.b span:nth-child(2){text-align:right}
+.fx{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}.fx p{margin:0}.fx b{display:block}
+#al p{padding:14px 16px;background:var(--bg);border:2px solid var(--ink);border-radius:8px;max-width:none}
+#tax li{margin-bottom:8px}#tax ul{padding-left:20px}
+#sq{list-style:none;padding:0;margin:14px 0}#sq li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}#sq span{flex:1;overflow-wrap:anywhere}#sq em{width:22px;height:30px;border-radius:3px;flex:none}
+@media(max-width:700px){#two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="wynik"><h2 id="rh"></h2><p id="rp"></p><div id="al"></div>
+<div id="two"><div><h3>Gdzie leży ryzyko</h3><div id="bars" style="margin-top:16px"></div></div>
+<div id="tax"><h3>Drugi test: podatki i ZUS</h3><p style="margin-top:12px">Kontrakt może przejść test etatu i przegrać ten. Działalności gospodarczej nie ma, gdy łącznie zachodzą trzy przesłanki z art. 5b ust. 1 ustawy o PIT:</p><ul id="tl"></ul><p id="tv" style="font-weight:700"></p></div></div>
+<h3 style="margin-top:28px">Co poprawić najpierw</h3><p>Punkty spadają tylko wtedy, gdy zmieni się praktyka. Sam aneks nie wystarczy. Historii współpracy i daty założenia firmy nie da się poprawić wstecz, więc nie ma ich na liście.</p>
+<div id="fix"></div>
+<div class="row" style="margin-top:20px"><button class="go" id="copy" type="button">Kopiuj raport</button><button id="save" type="button">Dodaj do kadry</button><button id="undo" type="button" disabled>Cofnij zmianę</button><a href="#kontakt" style="min-height:44px;display:flex;align-items:center;font-weight:700">Omów ze mną wynik</a><span id="msg" role="status"></span></div>
+<h3 style="margin-top:36px">Kadra</h3><p id="sqe">Dodaj sprawdzone kontrakty, żeby porównać całą drużynę. Lista jest tylko w tej przeglądarce, więc raporty skopiuj do akt.</p><ul id="sq"></ul>
+</section></main>
+<style>
+#spor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}#spor h2{grid-column:1/-1;margin:0}#spor h3{margin-bottom:8px}
+#kroki{background:#141414;color:#fff}#kroki ol{padding-left:22px;margin:0;max-width:75ch}#kroki li{margin-bottom:12px}
+#zr{font-size:15px}#zr li{margin-bottom:6px;overflow-wrap:anywhere}
+@media(max-width:700px){#spor{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="spor"><h2>Sport nie ma dziś immunitetu, ale ma argumenty</h2>
+<div><h3>Za klubem</h3><p>W sprawie I PK 44/10 z 2010 r. Sąd Najwyższy oddalił skargę kasacyjną piłkarza, który domagał się ustalenia stosunku pracy. Uznał, że klub i zawodnik mogą zawrzeć cywilną umowę o usługi sportowe, a samo podporządkowanie trenerowi nie przesądza o pracy. Liczyły się m.in. brak list obecności i urlopów oraz możliwość obniżenia stypendium.</p><p>To wyrok sprzed reformy, na tle dawnych ustaw i konkretnego stanu faktycznego.</p></div>
+<div><h3>Przeciw klubowi</h3><p>W sprawie I UK 65/15 z 2016 r. Sąd Najwyższy uznał, że piłkarz, któremu klub organizuje całą aktywność sportową, nie prowadzi działalności gospodarczej. Sprawa dotyczyła ubezpieczeń, nie etatu, ale podważa samo „B2B”.</p><p>Z kolei NSA w uchwale II FPS 1/15 dopuścił rozliczanie sportowca jako przedsiębiorcy, jeśli spełnia ustawowe warunki.</p></div>
+<div><h3>Projekt, nie prawo</h3><p>Komisyjny projekt nowelizacji ustawy o sporcie zakłada nowy art. 6a. Relacje zawodnika lub trenera z klubem mogłyby być określane umową o pracę albo umową cywilnoprawną, w tym kontraktem sportowym, zawieranym z osobą prowadzącą działalność gospodarczą lub bez niej. Według opisu Kancelarii Sejmu projekt skierowano 16 grudnia 2026 r. do pierwszego czytania w komisjach. To nie jest obowiązujące prawo.</p></div>
+<div><h3>Jak liczymy</h3><p>Każda odpowiedź ma wagę od 0 do 10 punktów. Wynik to odsetek możliwych punktów: do 29% zielona kartka, 30–54% żółta, od 55% czerwona. Wagi są autorską oceną, nie wzorem PIP ani prawdopodobieństwem. Osobistej gry nie punktujemy, bo w sporcie jest nieunikniona, choć inspektor może ją wskazać.</p></div></section>
+<section class="band" id="kroki"><h2>Gdy kartka jest żółta lub czerwona</h2><ol>
+<li><b>Zbierz dowody praktyki:</b> kontrakt, regulaminy, grafiki, wiadomości, faktury i zasady nieobecności.</li>
+<li><b>Zmień praktykę, potem umowę.</b> Zacznij od urlopów, ewidencji godzin i poleceń spoza sportu.</li>
+<li><b>Rozważ interpretację Głównego Inspektora Pracy.</b> Kosztuje 40 zł, termin to 30 dni od kompletnego wniosku. Wiąże organy PIP, ale nie wnioskodawcę, ZUS ani skarbówkę, i chroni tylko przy opisie zgodnym z rzeczywistością. <a href="https://www.pip.gov.pl/dla-pracodawcow/niezbednik-pracodawcy/interpretacja-dotyczaca-charakteru-umowy">Zasady na stronie PIP</a></li>
+<li><b>Policz wariant etatu.</b> Dobrowolna umowa o pracę zawarta w okresie przejściowym chroni przed karą za wykroczenie, ale nie przed roszczeniami zawodnika, ZUS i podatkami.</li>
+<li><b>Nie zrywaj kontraktu w odpowiedzi na kontrolę.</b> Decyzja może wtedy sięgnąć dnia jej rozpoczęcia.</li></ol></section>
+<style>
+#kontakt{background:var(--card);color:var(--on);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:center}#kontakt p{font-size:18px;margin:0}
+#kontakt address{font-style:normal;font-size:18px}#kontakt address a{display:flex;align-items:center;min-height:44px;width:fit-content;font-weight:700;overflow-wrap:anywhere}#kontakt .t{font:800 clamp(38px,5vw,56px)/1.1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}
+@media(max-width:700px){#kontakt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="kontakt"><div><h2>Omów ze mną wynik</h2><p><b>Michał Zdyb</b>, doradca podatkowy<br>Michał Zdyb TAXWISE SKA</p></div>
+<address><a class="t" href="tel:+48737161129">737 161 129</a><a href="mailto:kontakt@michalzdyb.pl">kontakt@michalzdyb.pl</a><a href="https://michalzdyb.pl/">michalzdyb.pl</a>ul. Włodarzewska 87b, lok. 64<br>02-393 Warszawa</address></section>
+<footer class="band" id="zr"><h2>Źródła i zastrzeżenia</h2><p>Stan na 22 grudnia 2026 r. Narzędzie ma charakter informacyjny i nie jest poradą prawną ani podatkową. O charakterze umowy decyduje całość okoliczności, więc wynik omów z radcą prawnym lub adwokatem. Przepisy reformy PIP i grzywny sprawdzono w tekście ustawy w Dzienniku Ustaw, a wyroki SN w ich treści lub publikacjach.</p>
+<ul><li><a href="https://eli.gov.pl/eli/DU/2026/473/ogl/pol/pdf">Ustawa z 11 marca 2026 r. o zmianie ustawy o PIP oraz niektórych innych ustaw, Dz.U. 2026 poz. 473</a></li>
+<li><a href="https://piechowiak-krolikowski.pl/nowe-uprawnienia-pip-od-8-lipca-2026-r-kontrola-umow-b2b-bez-wyroku-sadu/">Omówienie reformy PIP, Dz.U. 2026 poz. 473 (Piechowiak, Królikowski)</a></li>
+<li><a href="https://www.lexable.pl/blog/post/nowe-uprawnienia-pip-b2b-umowa-o-prace-2026">Kryteria inspektora, okres przejściowy, grzywny (Lexable)</a></li>
+<li><a href="https://dlajurysty.pl/orzeczenia/pokaz/30169/I-PK-44-10">Wyrok SN z 29 czerwca 2010 r., I PK 44/10</a></li>
+<li><a href="https://czasopismo.legeartis.org/2016/10/profesjonalny-pilkarz-dzialalnosc-gospodarcza-kontrakt-brak-ryzyka-gospodarczego/">Omówienie wyroku SN z 10 lutego 2016 r., I UK 65/15 (Lege Artis)</a></li>
+<li><a href="https://czasopismo.legeartis.org/2015/07/sportowiec-przedsiebiorca.html">Omówienie uchwały NSA z 22 czerwca 2015 r., II FPS 1/15 (Lege Artis)</a></li>
+<li><a href="https://api.sejm.gov.pl/sejm/term10/committees/KFS01N/sittings/5/pdf">Sejm, podkomisja, 21 października 2026 r.: projekt art. 6a ustawy o sporcie</a></li>
+<li><a href="https://finwire.pl/zmiany-w-przepisach">Status projektu: skierowanie do I czytania 16 grudnia 2026 r. (za opisem Kancelarii Sejmu)</a></li></ul></footer>
+<script>
+{
+const $=i=>document.getElementById(i);
+const G={k:'Kierownictwo klubu',c:'Czas i nieobecności',r:'Pieniądze i ryzyko',s:'Samodzielność zawodnika',d:'Dokumenty i historia'};
+// [id, grupa, pytanie, dlaczego, [[odpowiedź, punkty]...], poprawka]
+const Q=[
+['polec','k','Jakie polecenia wydaje klub poza treningiem i meczem?','Plan trenera jest naturalny w sporcie. Bieżące zadania spoza sportu wyglądają jak praca.',[['Żadnych, tylko obowiązki sportowe',0],['Marketing i media w zakresie z kontraktu',3],['Dowolne zadania, zlecane na bieżąco',10]],'Zamknij listę świadczeń w kontrakcie i skończ z doraźnymi poleceniami.'],
+['przyg','k','Czy zawodnik sam decyduje o części przygotowań?','Chodzi np. o własnego fizjoterapeutę, trenera lub plan poza sezonem.',[['Tak, swobodnie',0],['Tak, po zgodzie klubu',3],['Nie, o wszystkim decyduje klub',6]],'Zostaw zawodnikowi realny wybór części przygotowań i specjalistów.'],
+['kary','k','Na jakiej podstawie klub karze zawodnika?','Kary porządkowe z regulaminu pracy to narzędzie pracodawcy.',[['Kary umowne z kontraktu lub brak kar',0],['Regulamin sportowy klubu lub związku',2],['Te same zasady co dla pracowników',8]],'Oddziel regulamin sportowy od regulaminu pracy.'],
+['czas','c','Kto ustala czas i miejsce?','Terminarz ligi to nie to samo co dyżur w klubie.',[['Klub ustala mecze, resztę głównie zawodnik',0],['Klub ustala mecze i treningi',2],['Dodatkowo stałe godziny obecności',6],['Prowadzimy też listę obecności lub godzin',9]],'Zrezygnuj z ewidencji godzin i obowiązkowej obecności poza zajęciami sportowymi.'],
+['urlop','c','Jak zawodnik załatwia wolne?','Wniosek i zgoda przełożonego to jeden z klasycznych sygnałów etatu.',[['Informuje klub o niedostępności',0],['Strony uzgadniają przerwy w kalendarzu',2],['Składa wniosek i czeka na zgodę',9]],'Zastąp wnioski urlopowe przerwami uzgodnionymi w kontrakcie.'],
+['swiad','c','Czy zawodnik ma świadczenia jak pracownik?','Np. płatny urlop, płatne L4, świadczenia socjalne.',[['Nie ma',0],['Ma jedno takie świadczenie',5],['Ma kilka',10]],'Usuń świadczenia pracownicze z B2B albo przejdź na etat.'],
+['placa','r','Od czego zależy wynagrodzenie?','Stała kwota bez względu na grę osłabia tezę o ryzyku gospodarczym.',[['W dużej części od występów lub wyników',0],['Stała kwota i premie',4],['Tylko stała kwota',8]],'Powiąż istotną część wynagrodzenia z występami lub wynikami.'],
+['przerw','r','Co z wypłatą, gdy zawodnik nie gra z powodu kontuzji?','Pełna wypłata oznacza, że ryzyko ponosi klub. Zmiana tej zasady mocno uderza w zawodnika, więc sprawdź też przepisy związku.',[['Jest zawieszana lub obniżana',0],['Płacimy część przez ustalony czas',3],['Płacimy całość jak dotąd',7]],'Ustal jasne zasady wypłaty przy kontuzji i ubezpieczenie zawodnika, w granicach przepisów związku.'],
+['koszt','r','Kto płaci za sprzęt, opiekę medyczną i wyjazdy?','Gdy klub finansuje wszystko, zawodnik nie działa jak firma.',[['Zawodnik pokrywa istotną część',0],['Koszty są dzielone',3],['Wszystko klub',7]],'Podziel koszty i opisz w kontrakcie, co zapewnia klub.'],
+['odpow','r','Kto odpowiada wobec osób trzecich za działania zawodnika?','To jedna z trzech przesłanek testu podatkowego.',[['Zawodnik, ma też polisę OC',0],['Kontrakt tego nie reguluje',3],['Klub',5]],'Wpisz odpowiedzialność zawodnika i wymagaj polisy OC.'],
+['inni','s','Czy zawodnik może zarabiać poza klubem?','Np. własni sponsorzy, wizerunek, obozy treningowe.',[['Tak, i faktycznie to robi',0],['Tak, ale za zgodą klubu',3],['Nie może',6]],'Ogranicz zakaz do realnego konfliktu interesów.'],
+['firma','s','Od kiedy zawodnik prowadzi firmę?','Firma założona tylko pod jeden kontrakt wygląda słabiej.',[['Działała wcześniej i ma innych klientów',0],['Działała wcześniej, bez innych klientów',2],['Powstała na potrzeby kontraktu',4]],'Tego nie zmienisz wstecz. Nie blokuj zawodnikowi innych klientów.'],
+['wybor','s','Skąd wziął się kontrakt B2B?','Zgodna wola stron ma znaczenie, o ile nie służy obejściu prawa.',[['Zawodnik wybrał spośród kilku form',0],['Standard klubu, warunki negocjowane',3],['Warunek gry w klubie',6]],'Przedstaw realny wybór formy i zachowaj ślad negocjacji.'],
+['hist','d','Czy zawodnik był wcześniej na etacie w klubie?','Te same zadania po zmianie umowy to mocny argument przeciw klubowi.',[['Nie',0],['Tak, ale zakres był inny',4],['Tak, z tymi samymi obowiązkami',9]],'Pokaż, co realnie się zmieniło, albo rozważ powrót na etat.'],
+['slowa','d','Czy w kontrakcie są słowa z Kodeksu pracy?','Np. pracownik, urlop, przełożony, wynagrodzenie za pracę.',[['Nie ma',0],['Pojedyncze',3],['Jest ich dużo',6]],'Usuń język etatu i zasady, które za nim stoją.'],
+['zgod','d','Czy praktyka zgadza się z kontraktem?','Inspektor patrzy na przebieg współpracy, nie na nazwę umowy.',[['Tak, sprawdzamy to regularnie',0],['Raczej tak, nikt tego nie sprawdzał',4],['Nie, praktyka jest inna',9]],'Zrób przegląd praktyki i powtarzaj go co sezon.']];
+const DEMO={polec:1,przyg:1,kary:1,czas:1,urlop:2,swiad:0,placa:1,przerw:2,koszt:2,odpow:1,inni:1,firma:2,wybor:1,hist:0,slowa:1,zgod:1};
+const mx=q=>Math.max(...q[4].map(o=>o[1]));
+let S={a:{...DEMO},demo:true,nm:'',kiedy:'przed',kontrola:false,ochrona:false,sq:[]},hist=[];
+const KEY='zdyb-sprawdzam-1';
+$('qs').innerHTML=Object.keys(G).map(g=>`<h3 class="g">${G[g]}</h3>`+Q.filter(q=>q[1]==g).map(q=>`<fieldset><legend class="q">${q[2]}<small>${q[3]}</small></legend><div class="o">${q[4].map((o,i)=>`<label for="${q[0]}${i}"><input type="radio" name="${q[0]}" id="${q[0]}${i}" value="${i}">${o[0]}</label>`).join('')}</div></fieldset>`).join('')).join('');
+const calc=(a,f=()=>1)=>{let p=0,m=0,n=0;for(const q of Q)if(f(q)&&a[q[0]]!=null){p+=q[4][a[q[0]]][1];m+=mx(q);n++}return{v:m?Math.round(100*p/m):0,n}};
+const kol=v=>v<30?'g':v<55?'y':'r';
+const NAZ={g:'Zielona kartka',y:'Żółta kartka',r:'Czerwona kartka'},POZ={g:'niskie ryzyko',y:'podwyższone ryzyko',r:'wysokie ryzyko'};
+const pt=(a,i)=>a[i]==null?null:Q.find(q=>q[0]==i)[4][a[i]][1];
+const TXT={g:'Niewiele cech etatu. Pilnuj, żeby praktyka nie rozjechała się z kontraktem.',y:'Kontrakt da się bronić, ale inspektor ma się czego chwycić. Zacznij od poprawek niżej.',r:'Współpraca mocno przypomina etat. Skonsultuj kontrakt z prawnikiem, zanim zrobi to za Ciebie kontrola.'};
+const fixes=()=>Q.filter(q=>q[0]!='firma'&&q[0]!='hist'&&pt(S.a,q[0])>0).map(q=>({q,d:pt(S.a,q[0]),to:calc({...S.a,[q[0]]:0}).v})).sort((x,y)=>y.d-x.d);
+const tax=()=>{const a=S.a,o=pt(a,'odpow'),c=pt(a,'czas'),p=pt(a,'placa'),k=pt(a,'koszt');return[
+['Odpowiedzialność wobec osób trzecich ponosi klub',o==null?null:o==5?true:o==0?false:'?'],
+['Klub kieruje i wyznacza miejsce oraz czas',c==null?null:c>0],
+['Zawodnik nie ponosi ryzyka gospodarczego',p==null||k==null?null:p==8||(p==4&&k==7)?true:p==0&&k==0?false:'?']]};
+const alerts=()=>{const r=[];
+if(S.kontrola)r.push('Kontrola trwa: nie zrywaj teraz kontraktu i od razu włącz prawnika. Po decyzji masz miesiąc na odwołanie, a wszystkie dowody trzeba podać już w nim.');
+if(S.ochrona)r.push('Przy szczególnej ochronie przed wypowiedzeniem decyzja może dostać rygor natychmiastowej wykonalności. Zwykle odwołanie wstrzymuje jej wykonanie.');
+if(S.kiedy=='przed'&&S.v>=30)r.push('Okres przejściowy (art. 16 ustawy z 11 marca 2026 r.): jeśli kontrakt zawarto przed 8 lipca 2026 r., a klub w ciągu 12 miesięcy, czyli do 8 lipca 2027 r., dobrowolnie zawrze z zawodnikiem umowę o pracę, nie odpowiada za wykroczenie z art. 281 § 1 pkt 1 Kodeksu pracy. Nie chroni to przed roszczeniami zawodnika, ZUS i podatkami.');
+return r};
+const yes=x=>x===null?'brak odpowiedzi':x==='?'?'niejasne':x?'tak':'nie';
+function draw(){
+ const {v,n}=calc(S.a),full=n==Q.length,k=n?kol(v):'y';S.v=v;
+ document.body.dataset.k=k;$('vt').textContent=!n?'Czekam na odpowiedzi':full?NAZ[k]:'Wynik wstępny';$('pct').textContent=n?v+'%':'–';
+ $('vs').textContent=n?POZ[k]+(full?'':`, ${n} z ${Q.length} pytań`):'wskaźnik ryzyka';$('exa').textContent=S.demo?'Przykładowe odpowiedzi, nie Twój klub':S.nm;
+ $('bt').textContent=!n?'Odpowiedz na pierwsze pytanie':full?`${NAZ[k]}, ${v}%`:`${n} z ${Q.length} pytań, wstępnie ${v}%`;
+ $('rh').textContent=!n?'Wynik pojawi się po odpowiedziach':full?`${NAZ[k]}: ${POZ[k]}`:`Wynik wstępny: brakuje ${Q.length-n} odpowiedzi`;
+ $('rp').textContent=n?(S.demo?'To przykład. ':'')+TXT[k]:'';
+ $('al').innerHTML=alerts().map(t=>`<p>${t}</p>`).join('');
+ $('bars').innerHTML=Object.keys(G).map(g=>{const c=calc(S.a,q=>q[1]==g);return`<div class="b"><span>${G[g]}</span><span>${c.n?c.v+'%':'–'}</span><i><u style="width:${c.v}%"></u></i></div>`}).join('');
+ const t=tax();$('tl').innerHTML=t.map(x=>`<li>${x[0]}: <b>${yes(x[1])}</b></li>`).join('');
+ $('tv').textContent=t.some(x=>x[1]===null)?'Odpowiedz na pytania, żeby zobaczyć ocenę.':t.every(x=>x[1]===true)?'Wszystkie trzy zachodzą: status przedsiębiorcy jest zagrożony.':t.some(x=>x[1]===false)?'Co najmniej jedna nie zachodzi: test wypada na korzyść B2B.':'Wynik niepewny: doprecyzuj punkty oznaczone jako niejasne.';
+ const f=fixes();$('fix').innerHTML=f.slice(0,6).map(x=>`<div class="fx"><p><b>${x.q[5]}</b>Dziś: ${x.q[4][S.a[x.q[0]]][0].toLowerCase()}. Po zmianie wynik ${x.to}%.</p><button type="button" data-f="${x.q[0]}">Symuluj</button></div>`).join('')||(n?'<p>Brak punktów do poprawy w udzielonych odpowiedziach.</p>':'');
+ $('undo').disabled=!hist.length;
+ for(const q of Q)q[4].forEach((_,i)=>$(q[0]+i).checked=S.a[q[0]]===i);
+ if($('nm').value!==S.nm)$('nm').value=S.nm;$('kiedy').value=S.kiedy;$('kontrola').checked=S.kontrola;$('ochrona').checked=S.ochrona;
+ $('sq').replaceChildren(...S.sq.map((x,i)=>{const l=document.createElement('li'),e=document.createElement('em'),s=document.createElement('span'),b=document.createElement('button'),o=document.createElement('button');
+  e.style.background=`var(--${{g:'grn',y:'yel',r:'red'}[kol(x.v)]})`;s.textContent=`${x.nm}: ${x.v}%`;o.textContent='Otwórz';o.onclick=()=>{push();Object.assign(S,{a:{...x.a},nm:x.nm,kiedy:x.kiedy,kontrola:x.kontrola,ochrona:x.ochrona,demo:false});draw()};b.textContent='Usuń';b.onclick=()=>{S.sq.splice(i,1);draw()};l.append(e,s,o,b);return l}));
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}
+}
+const push=()=>{hist.push(JSON.stringify({a:S.a,demo:S.demo,nm:S.nm,kiedy:S.kiedy,kontrola:S.kontrola,ochrona:S.ochrona}));if(hist.length>40)hist.shift()};
+const say=t=>{$('msg').textContent=t};
+$('qs').addEventListener('change',e=>{push();S.a[e.target.name]=+e.target.value;S.demo=false;draw()});
+$('nm').addEventListener('input',e=>{S.nm=e.target.value;draw()});
+$('kiedy').addEventListener('change',e=>{S.kiedy=e.target.value;draw()});
+for(const i of['kontrola','ochrona'])$(i).addEventListener('change',e=>{S[i]=e.target.checked;draw()});
+$('zero').addEventListener('click',()=>{push();Object.assign(S,{a:{},demo:false,nm:'',kiedy:'przed',kontrola:false,ochrona:false});draw();$('pytania').scrollIntoView()});
+$('demo').addEventListener('click',()=>{push();Object.assign(S,{a:{...DEMO},demo:true,nm:''});draw()});
+$('undo').addEventListener('click',()=>{if(hist.length){Object.assign(S,JSON.parse(hist.pop()));draw();say('Cofnięto')}});
+$('fix').addEventListener('click',e=>{const f=e.target.dataset.f;if(f){push();S.a[f]=0;draw();say('Zmiana zasymulowana, możesz ją cofnąć')}});
+$('save').addEventListener('click',()=>{if(calc(S.a).n<Q.length)return say('Najpierw odpowiedz na wszystkie pytania');const nm=(S.demo?'Przykład':S.nm.trim())||`Kontrakt ${S.sq.length+1}`,x={nm,v:S.v,a:{...S.a},kiedy:S.kiedy,kontrola:S.kontrola,ochrona:S.ochrona},i=S.sq.findIndex(y=>y.nm==nm);i<0?S.sq.push(x):S.sq[i]=x;S.sq.sort((p,q)=>q.v-p.v);draw();say(`Zapisano: ${nm}`)});
+$('copy').addEventListener('click',async()=>{const {v,n}=calc(S.a);if(!n)return say('Najpierw odpowiedz na pytania');
+ const d=new Date(),t=[`Zdyb mówi: sprawdzam${S.demo?' (PRZYKŁAD)':''}`,`Kontrakt: ${S.nm||'bez oznaczenia'}, data sprawdzenia: ${d.toLocaleDateString('pl-PL')}`,n==Q.length?`Wynik: ${NAZ[kol(v)]}, ${v}% (${POZ[kol(v)]})`:`Wynik wstępny: ${v}%, ${n} z ${Q.length} odpowiedzi`,'',...alerts(),'','Odpowiedzi:',...Q.map(q=>`- ${q[2]} ${S.a[q[0]]==null?'brak odpowiedzi':q[4][S.a[q[0]]][0]}`),'','Do poprawy:',...fixes().map(x=>`- ${x.q[5]}`),'','Test podatkowy (art. 5b ust. 1 ustawy o PIT):',...tax().map(x=>`- ${x[0]}: ${yes(x[1])}`),$('tv').textContent,'','Ocena informacyjna, stan prawny na 22.12.2026. Nie jest poradą prawną.','Kontakt: Michał Zdyb, doradca podatkowy, Michał Zdyb TAXWISE SKA, tel. 737 161 129, kontakt@michalzdyb.pl, michalzdyb.pl'].join('\n');
+ try{await navigator.clipboard.writeText(t);say('Raport skopiowany')}catch{say('Przeglądarka zablokowała kopiowanie')}});
+const ok=d=>d&&d.a&&Array.isArray(d.sq);
+const start=d=>{let l;try{l=JSON.parse(localStorage.getItem(KEY))}catch{}const x=ok(d)?d:l;if(ok(x))Object.assign(S,x);draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
